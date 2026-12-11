@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض الذكاء — أخبار الذكاء الاصطناعي أولًا بأول</title>
+<meta name="description" content="نبض الذكاء: منصة أخبار متخصصة في الذكاء الاصطناعي، تجمع العناوين من مصادر عربية وعالمية وتحدّثها تلقائيًا. أربع لغات، كورسات ودورات، ودليل لأدوات ومزودي الذكاء الاصطناعي.">
+<meta property="og:title" content="نبض الذكاء — AI Pulse">
+<meta property="og:description" content="أخبار الذكاء الاصطناعي أولًا بأول، بأربع لغات.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-header" id="site-header">
+  <div class="wrap header-top">
+    <a class="brand" href="#/news" data-view="news">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2.5-7 4 14 3-9 2 4h4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>
+        <span class="brand-name">نبض الذكاء</span>
+        <span class="brand-tag" id="brand-tag">أخبار الذكاء الاصطناعي أولًا بأول</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <button class="icon-btn" id="refresh-btn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="refresh-label">تحديث</span>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-link is-active" id="nav-news" href="#/news" data-view="news">أخبار AI</a>
+      <a class="nav-link" id="nav-courses" href="#/courses" data-view="courses">كورسات ودورات</a>
+      <a class="nav-link" id="nav-tools" href="#/tools" data-view="tools">أدوات ومزودون</a>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker">
+  <div class="wrap ticker-inner">
+    <span class="ticker-label"><i></i><span id="ticker-label">عاجل</span></span>
+    <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="view-news">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="kicker"><i></i><span id="hero-kicker">ذكاء اصطناعي · لحظة بلحظة</span></span>
+        <h1 class="hero-title" id="hero-title">أخبار الذكاء الاصطناعي، أولًا بأول</h1>
+        <p class="hero-dek" id="hero-dek">عناوين مختارة من أبرز المصادر العالمية والعربية، تتحدّث تلقائيًا كل بضع دقائق.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#/news" data-view="news" id="cta-latest">آخر الأخبار</a>
+          <a class="btn" href="#/courses" data-view="courses" id="cta-courses">ابدأ التعلّم</a>
+        </div>
+        <div class="status-line">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="status-text">جارٍ تحميل الأخبار…</span>
+          <span id="countdown"></span>
+          <button class="link-btn" id="refresh-now" type="button" onclick="document.getElementById('refresh-btn').click()">تحديث الآن</button>
+        </div>
+      </div>
+      <div class="orb-stage" aria-hidden="true">
+        <div class="orb-glow"></div>
+        <div class="orb" id="orb">
+          <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+          <div class="core"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2 id="live-title">مباشر الآن</h2><div class="rule"></div><span class="count" id="live-note"></span></div>
+    <div class="live-rail" id="live-rail"></div>
+
+    <div class="section-head"><h2 id="feed-title">أحدث الأخبار</h2><div class="rule"></div><span class="count" id="feed-count"></span></div>
+    <div class="filters" id="filters"></div>
+    <div id="news-body">__STATIC_AR__</div>
+  </section>
+
+  <section id="view-courses" hidden>
+    <div class="page-intro">
+      <h1 id="courses-title">كورسات ودورات الذكاء الاصطناعي</h1>
+      <p id="courses-intro"></p>
+    </div>
+    <div id="courses-body"></div>
+  </section>
+
+  <section id="view-tools" hidden>
+    <div class="page-intro">
+      <h1 id="tools-title">أدوات ومزوّدو الذكاء الاصطناعي</h1>
+      <p id="tools-intro"></p>
+    </div>
+    <div id="tools-body"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <strong>AI Pulse — نبض الذكاء</strong><br>
+      <span id="about-text">نبض الذكاء منصة أخبار متخصصة في الذكاء الاصطناعي تجمع العناوين من مصادر عربية وعالمية وتحدّثها تلقائيًا.</span><br>
+      <span id="rights-text">العناوين والصور والروابط ملك لأصحابها، وتُنشر هنا لأغراض التعريف بالمصدر فقط.</span>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="https://openai.com/news/" target="_blank" rel="noopener">OpenAI</a>
+        <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic</a>
+        <a href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener">DeepMind</a>
+        <a href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener">TechCrunch</a>
+        <a href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener">The Verge</a>
+      </div>
+      <p class="card-time" id="built-at" style="margin-top:12px">بُنيت هذه النسخة __BUILT_AT__</p>
+    </div>
+  </div>
+</footer>
+
+<script id="site-data" type="application/json">__DATA_JSON__</script>
+<script>//__JS__</script>
+</body>
+</html>
