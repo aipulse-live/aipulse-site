@@ -1,0 +1,38 @@
+name: refresh-data
+
+# Builds the news JSON and commits it to the repo. No Netlify deploy, so no
+# credits are spent: the live page fetches data/news.json from raw.githubusercontent
+# as its first choice and falls back to the baked copy inside index.html.
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build news data
+        run: python ai-pulse/build.py --data-only
+      - name: Publish data/news.json
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          cp ai-pulse/dist/news.json data/news.json
+          git config user.name "aipulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
