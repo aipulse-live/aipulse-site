@@ -566,6 +566,40 @@
     if (left <= 0 && !busy && !document.hidden) refresh(false);
   }
 
+  var REMOTE_DATA = [
+    "https://raw.githubusercontent.com/aipulse-live/aipulse-site/main/data/news.json",
+    "https://cdn.jsdelivr.net/gh/aipulse-live/aipulse-site@main/data/news.json"
+  ];
+  function loadRemoteNews() {
+    function next(i) {
+      if (i >= REMOTE_DATA.length) return;
+      var url = REMOTE_DATA[i] + (i === 0 ? "?v=" + Date.now() : "");
+      fetch(url, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (!j || !j.baked) throw new Error("bad payload");
+        Object.keys(j.baked).forEach(function (lang) {
+          if (!j.baked[lang] || !j.baked[lang].length) return;
+          var seen = {}, merged = [];
+          j.baked[lang].concat((DATA.baked && DATA.baked[lang]) || []).forEach(function (it) {
+            var k = String(it.title || "").replace(/\W+/g, "").slice(0, 60);
+            if (!k || seen[k]) return;
+            seen[k] = 1; merged.push(it);
+          });
+          DATA.baked[lang] = merged;
+        });
+        if (j.builtAt) {
+          DATA.builtAt = j.builtAt;
+          var b = document.getElementById("built-at");
+          if (b) b.textContent = t("built") + " " + j.builtAt.slice(0, 16).replace("T", " ") + " UTC";
+        }
+        if (state.view === "news") renderNews();
+      }).catch(function () { next(i + 1); });
+    }
+    next(0);
+  }
+
   function init() {
     var saved = "ar";
     try { saved = localStorage.getItem("aipulse.lang") || "ar"; } catch (e) {}
@@ -584,6 +618,7 @@
     var h = (location.hash || "").replace(/^#\//, "");
     setView(["news", "courses", "tools"].indexOf(h) > -1 ? h : "news");
     refresh(true);
+    loadRemoteNews();
     nextAt = Date.now() + REFRESH_MS;
     setInterval(tick, 1000);
     var hdr = $("#site-header");
