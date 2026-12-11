@@ -1,15 +1,17 @@
-name: rebuild-and-deploy
+name: deploy-on-demand
+
+# No schedule: production deploys spend Netlify credits, so they happen only
+# when a human presses "Run workflow". Content freshness comes from
+# refresh-data.yml, which publishes data/news.json without deploying.
 
 on:
-  schedule:
-    - cron: "0 */4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  rebuild:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
