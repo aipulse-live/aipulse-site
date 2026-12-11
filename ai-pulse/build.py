@@ -387,6 +387,7 @@ def main():
               .replace("__STATIC_AR__", static_cards(baked.get("ar", [])))
               .replace("__BUILT_AT__", now.strftime("%Y-%m-%d %H:%M UTC")))
     dest = os.path.join(ROOT, "dist", "index.html")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f:
         f.write(out)
     print("Wrote", dest, len(out), "bytes")
