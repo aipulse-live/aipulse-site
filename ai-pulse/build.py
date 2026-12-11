@@ -381,6 +381,12 @@ def main():
         "platforms": catalog.PLATFORMS,
         "builtAt": now.isoformat(timespec="seconds"),
     }
+    if "--data-only" in sys.argv:
+        os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+        with open(os.path.join(ROOT, "dist", "news.json"), "w", encoding="utf-8") as f:
+            json.dump({"baked": baked, "builtAt": payload["builtAt"]}, f, ensure_ascii=False)
+        print("Wrote dist/news.json", len(baked.get("ar", [])), "ar items")
+        return
     out = (tpl.replace("/*__CSS__*/", css)
               .replace("//__JS__", js)
               .replace("__DATA_JSON__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
